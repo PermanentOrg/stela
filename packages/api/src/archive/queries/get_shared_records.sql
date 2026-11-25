@@ -3,7 +3,7 @@ WITH archive_access AS (
   FROM account_archive
   INNER JOIN account ON account_archive.accountid = account.accountid
   WHERE
-    account.primaryemail = :email
+    LOWER(account.primaryemail) = LOWER(:email)
     AND account_archive.archiveid = :archiveId
     AND account_archive.status = 'status.generic.ok'
 ),
@@ -13,10 +13,11 @@ all_shared_records AS (
   FROM folder_link
   INNER JOIN share ON folder_link.folder_linkid = share.folder_linkid
   INNER JOIN archive_access ON folder_link.archiveid = archive_access.archiveid
+  INNER JOIN record ON folder_link.recordid = record.recordid
   WHERE
     share.status = 'status.generic.ok'
-    AND folder_link.recordid IS NOT NULL
     AND folder_link.status = 'status.generic.ok'
+    AND record.status != 'status.generic.deleted'
 ),
 
 ranked_shared_records AS (
