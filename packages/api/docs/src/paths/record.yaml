@@ -1,6 +1,6 @@
 records:
   get:
-    summary: Get records
+    summary: Get records. Records the caller lacks permission to view will be omitted from the response.
     parameters:
       - name: recordIds
         in: query
@@ -58,8 +58,6 @@ records:
         $ref: "../errors.yaml#/400"
       "401":
         $ref: "../errors.yaml#/401"
-      "404":
-        $ref: "../errors.yaml#/404"
       "500":
         $ref: "../errors.yaml#/500"
 records/{id}:

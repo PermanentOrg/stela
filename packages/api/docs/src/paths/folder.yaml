@@ -123,7 +123,9 @@ folders-id-children:
       schema:
         type: integer
   get:
-    summary: Get the children of the folder with the given ID
+    summary: |
+      Get the children of the folder with the given ID. Note that this returns an empty list
+      if the caller lacks permission to access the folder or its contents.
     security:
       - {}
       - bearerHttpAuthentication: []
@@ -149,8 +151,6 @@ folders-id-children:
         $ref: "../errors.yaml#/400"
       "401":
         $ref: "../errors.yaml#/401"
-      "404":
-        $ref: "../errors.yaml#/404"
       "500":
         $ref: "../errors.yaml#/500"
 folders-id-share-links:
