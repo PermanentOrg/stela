@@ -285,12 +285,14 @@ describe("handler", () => {
 		const recordThumbnail256Result = await db.query<{
 			thumbnail256: string;
 			thumbnail256CloudPath: string;
+			thumbStatus: string;
 			thumbDt: string;
 			updatedDt: string;
 		}>(
 			`SELECT
         thumbnail256,
         thumbnail256cloudpath AS "thumbnail256CloudPath",
+        thumbstatus AS "thumbStatus",
         thumbdt AS "thumbDt",
         updateddt AS "updatedDt"
       FROM
@@ -304,6 +306,9 @@ describe("handler", () => {
 		expect(recordThumbnail256Result.rows[0]?.thumbnail256).toEqual(testUrl);
 		expect(recordThumbnail256Result.rows[0]?.thumbnail256CloudPath).toEqual(
 			testKey,
+		);
+		expect(recordThumbnail256Result.rows[0]?.thumbStatus).toEqual(
+			"status.generic.ok",
 		);
 
 		const oneDayAgo = new Date();
