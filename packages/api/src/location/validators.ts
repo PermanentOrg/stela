@@ -25,7 +25,7 @@ export const locationInputSchema = Joi.object()
 			.allow(null),
 		altitudeMeters: Joi.number().optional().allow(null),
 		precision: Joi.string()
-			.valid("approximate", "uncertain", "unknown")
+			.valid("unknown", "approximate", "uncertain", "approximate-uncertain")
 			.optional()
 			.allow(null),
 		timezone: Joi.string().optional().allow(null),

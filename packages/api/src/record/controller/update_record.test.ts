@@ -453,7 +453,7 @@ describe("PATCH /records", () => {
 					country: "France",
 					latitude: 45.764,
 					longitude: 4.8357,
-					precision: "approximate",
+					precision: "approximate-uncertain",
 					timezone: "Europe/Lyon",
 				},
 			})
@@ -474,7 +474,7 @@ describe("PATCH /records", () => {
 			country: "France",
 			latitude: 45.764,
 			longitude: 4.8357,
-			locationprecision: "approximate",
+			locationprecision: "approximate-uncertain",
 		});
 
 		const {
@@ -616,7 +616,7 @@ describe("PATCH /records", () => {
 					country: "France",
 					latitude: 43.2965,
 					longitude: 5.3698,
-					precision: "approximate",
+					precision: "uncertain",
 					timezone: "Europe/Marseille",
 				},
 			})
@@ -676,6 +676,13 @@ describe("PATCH /records", () => {
 		await agent
 			.patch("/api/v2/records/10001")
 			.send({ location: {} })
+			.expect(400);
+	});
+
+	test("expect 400 error if location precision is not a recognized value", async () => {
+		await agent
+			.patch("/api/v2/records/10001")
+			.send({ location: { precision: "approximate-known" } })
 			.expect(400);
 	});
 

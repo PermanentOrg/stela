@@ -1,4 +1,11 @@
-export type LocationPrecision = "approximate" | "uncertain" | "unknown";
+// "This is basically a two dimensional parameter space that converges zero
+// and infinity where null is the origin (zero) and unknown is infinity."
+// — Robert
+export type LocationPrecision =
+	| "unknown"
+	| "approximate"
+	| "uncertain"
+	| "approximate-uncertain";
 
 export interface LocationInput {
 	name?: string | null;

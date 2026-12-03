@@ -24,8 +24,13 @@ location:
     altitudeMeters:
       type: number
     precision:
+      description: |
+        How sure the archive is of the place. Null when the place is known
+        exactly. `unknown` means there is no place to record; the others
+        mark a known place as approximate, uncertain, or both.
       type: string
-      enum: [approximate, uncertain, unknown]
+      nullable: true
+      enum: [unknown, approximate, uncertain, approximate-uncertain, null]
     timezone:
       type: string
     streetNumber:
@@ -92,7 +97,11 @@ locationInput:
     precision:
       type: string
       nullable: true
-      enum: [approximate, uncertain, unknown, null]
+      description: |
+        How sure the archive is of the place. Send null when the place is
+        known exactly. `unknown` means there is no place to record; the
+        others mark a known place as approximate, uncertain, or both.
+      enum: [unknown, approximate, uncertain, approximate-uncertain, null]
     timezone:
       type: string
       nullable: true
