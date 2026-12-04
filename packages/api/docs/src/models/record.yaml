@@ -107,6 +107,9 @@ record:
         - ok
         - processing
         - failed
+    processingRetryAttempts:
+      description: The number of times reprocessing has been requested for this record
+      type: integer
     folderLinkId:
       type: string
     folderLinkType:

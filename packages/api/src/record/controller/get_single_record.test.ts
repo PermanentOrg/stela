@@ -45,6 +45,7 @@ const setupDatabase = async (): Promise<void> => {
 		"record.fixtures.create_test_invite_shares",
 		"record.fixtures.create_test_account_space",
 		"record.fixtures.create_test_archive_nbr",
+		"record.fixtures.create_test_reprocess_events",
 	]);
 };
 
@@ -67,6 +68,7 @@ const clearDatabase = async (): Promise<void> => {
 			invite,
 			invite_share,
 			archive_nbr,
+			event,
 			file CASCADE`,
 	);
 };
@@ -223,6 +225,7 @@ describe("GET /records/:recordId", () => {
 				},
 			],
 			accessRole: "owner",
+			processingRetryAttempts: 2,
 		});
 		expect(record).toMatchObject({
 			pendingShares: expect.arrayContaining([
@@ -241,6 +244,13 @@ describe("GET /records/:recordId", () => {
 			]) as unknown,
 		});
 		expect(record.pendingShares).toHaveLength(2);
+	});
+	test("expect processingRetryAttempts to be 0 if none have been made", async () => {
+		const response = await agent.get("/api/v2/record/10003").expect(200);
+		const {
+			body: { data: record },
+		} = response as { body: { data: ArchiveRecord } };
+		expect(record.processingRetryAttempts).toBe(0);
 	});
 	test("expect to log error and return 500 if database lookup fails", async () => {
 		const testError = new Error("test error");
