@@ -107,6 +107,9 @@ record:
         - ok
         - processing
         - failed
+    supportedFileType:
+      description: Whether the record's original file is a type Permanent officially supports
+      type: boolean
     folderLinkId:
       type: string
     folderLinkType:
