@@ -56,6 +56,7 @@ export interface ArchiveRecord {
 	accessRole: ArchiveMembershipRole;
 	accessCopyStatus: AccessCopyStatus | null;
 	thumbnailUrls: RecordThumbnailUrls;
+	processingRetryAttempts: number;
 }
 
 export interface ArchiveRecordRow {
@@ -111,6 +112,7 @@ export interface ArchiveRecordRow {
 	shareTokenGrantsAccess: boolean;
 	accessCopyStatus: AccessCopyStatus | null;
 	thumbnailUrls: RecordThumbnailUrls;
+	processingRetryAttempts: string;
 }
 
 export enum AccessCopyStatus {
