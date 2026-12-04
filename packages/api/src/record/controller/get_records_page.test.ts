@@ -453,7 +453,7 @@ describe("GET /records", () => {
 	});
 });
 
-describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () => {
+describe("GET /records accessCopyStatus, supportedFileType and thumbnailUrls.width256Status", () => {
 	beforeEach(async () => {
 		mockExtractUserEmailFromAuthToken("test@permanent.org");
 		mockExtractShareTokenFromHeaders();
@@ -488,6 +488,7 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.supportedFileType).toBe(true);
 		expect(body.items[0]?.accessCopyStatus).toEqual(
 			AccessCopyStatus.Processing,
 		);
@@ -530,6 +531,7 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.supportedFileType).toBe(false);
 		expect(body.items[0]?.accessCopyStatus).toBeNull();
 		expect(body.items[0]?.thumbnailUrls.width256Status).toBeNull();
 	});
@@ -540,6 +542,7 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.supportedFileType).toBe(true);
 		expect(body.items[0]?.accessCopyStatus).toEqual(
 			AccessCopyStatus.Processing,
 		);
@@ -552,6 +555,7 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.supportedFileType).toBe(false);
 		expect(body.items[0]?.accessCopyStatus).toEqual(AccessCopyStatus.Ok);
 		expect(body.items[0]?.thumbnailUrls.width256Status).toBeNull();
 	});

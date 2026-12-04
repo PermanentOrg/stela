@@ -55,6 +55,7 @@ export interface ArchiveRecord {
 	};
 	accessRole: ArchiveMembershipRole;
 	accessCopyStatus: AccessCopyStatus | null;
+	supportedFileType: boolean;
 	thumbnailUrls: RecordThumbnailUrls;
 }
 
@@ -110,6 +111,7 @@ export interface ArchiveRecordRow {
 	shareAccessRoles: ShareAccessRolePair[] | null;
 	shareTokenGrantsAccess: boolean;
 	accessCopyStatus: AccessCopyStatus | null;
+	supportedFileType: boolean;
 	thumbnailUrls: RecordThumbnailUrls;
 }
 
