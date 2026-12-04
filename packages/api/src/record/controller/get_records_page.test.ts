@@ -453,7 +453,7 @@ describe("GET /records", () => {
 	});
 });
 
-describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () => {
+describe("GET /records accessCopyStatus, supportedFileType and thumbnailUrls.width256Status", () => {
 	beforeEach(async () => {
 		mockExtractUserEmailFromAuthToken("test@permanent.org");
 		mockExtractShareTokenFromHeaders();
@@ -488,6 +488,8 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.thumbnailUrls.supported).toBe(true);
+		expect(body.items[0]?.supportedFileType).toBe(true);
 		expect(body.items[0]?.accessCopyStatus).toEqual(
 			AccessCopyStatus.Processing,
 		);
@@ -515,6 +517,8 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
 		expect(body.items[0]?.thumbnailUrls).toEqual({
+			// Fixture has no original file, so no thumbnail would be expected
+			supported: false,
 			width256Status: Thumbnail256Status.Ok,
 			"200": "https://localcdn.permanent.org/20004/thumb200.jpg",
 			"500": "https://localcdn.permanent.org/20004/thumb500.jpg",
@@ -530,6 +534,8 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.thumbnailUrls.supported).toBe(false);
+		expect(body.items[0]?.supportedFileType).toBe(false);
 		expect(body.items[0]?.accessCopyStatus).toBeNull();
 		expect(body.items[0]?.thumbnailUrls.width256Status).toBeNull();
 	});
@@ -540,6 +546,8 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.thumbnailUrls.supported).toBe(false);
+		expect(body.items[0]?.supportedFileType).toBe(true);
 		expect(body.items[0]?.accessCopyStatus).toEqual(
 			AccessCopyStatus.Processing,
 		);
@@ -552,6 +560,7 @@ describe("GET /records accessCopyStatus and thumbnailUrls.width256Status", () =>
 			.expect(200);
 		const { body } = response as { body: GetRecordsResponse };
 		expect(body.items).toHaveLength(1);
+		expect(body.items[0]?.supportedFileType).toBe(false);
 		expect(body.items[0]?.accessCopyStatus).toEqual(AccessCopyStatus.Ok);
 		expect(body.items[0]?.thumbnailUrls.width256Status).toBeNull();
 	});
