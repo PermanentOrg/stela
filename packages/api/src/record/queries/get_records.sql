@@ -128,6 +128,19 @@ aggregated_pending_shares AS (
   GROUP BY invite_share.folder_linkid
 ),
 
+processing_retry_attempts AS (
+  SELECT
+    event.entity_id,
+    COUNT(*) AS retry_attempts
+  FROM event
+  INNER JOIN candidate_records
+    ON event.entity_id = candidate_records.recordid::TEXT
+  WHERE
+    event.entity = 'record'
+    AND event.action = 'request_reprocess'
+  GROUP BY event.entity_id
+),
+
 ancestor_unrestricted_share_tokens (
   parentfolder_linkid,
   recordid,
@@ -214,6 +227,9 @@ all_records AS (
     aggregated_tags.tags,
     archive.archivenbr AS "archiveArchiveNumber",
     aggregated_shares.shares_as_json AS shares,
+    COALESCE(
+      processing_retry_attempts.retry_attempts, 0
+    ) AS "processingRetryAttempts",
     COALESCE(record.publicdt <= NOW(), FALSE) AS "isPublic",
     CASE
       WHEN
@@ -573,6 +589,9 @@ all_records AS (
   LEFT JOIN
     aggregated_pending_shares
     ON folder_link.folder_linkid = aggregated_pending_shares.folder_linkid
+  LEFT JOIN
+    processing_retry_attempts
+    ON record.recordid::TEXT = processing_retry_attempts.entity_id
   LEFT JOIN
     aggregated_ancestor_unrestricted_share_tokens
     ON record.recordid = aggregated_ancestor_unrestricted_share_tokens.recordid

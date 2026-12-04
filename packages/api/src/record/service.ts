@@ -50,6 +50,7 @@ const mapRecordRow = (row: ArchiveRecordRow): ArchiveRecord => {
 		...rest,
 		size: +(row.size ?? 0),
 		imageRatio: +(row.imageRatio ?? 0),
+		processingRetryAttempts: +row.processingRetryAttempts,
 		shares:
 			(accessRoleLessThan(
 				archiveMembershipRoleToAccessRole(accessRole),
