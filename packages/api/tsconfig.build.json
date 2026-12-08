@@ -12,6 +12,7 @@
 		"./src"
 	],
 	"exclude": [
-		"**/*.test.ts"
+		"**/*.test.ts",
+		"**/__mocks__/**"
 	]
 }
