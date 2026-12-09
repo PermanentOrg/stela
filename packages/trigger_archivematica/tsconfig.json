@@ -5,6 +5,7 @@
 	],
 	"extends": "../../tsconfig.build.json",
 	"compilerOptions": {
+		"declaration": false,
 		"outDir": "./dist/",
 		"typeRoots": [
 			"../../node_modules/@types",
