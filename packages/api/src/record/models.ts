@@ -55,6 +55,7 @@ export interface ArchiveRecord {
 	};
 	accessRole: ArchiveMembershipRole;
 	accessCopyStatus: AccessCopyStatus | null;
+	supportedFileType: boolean;
 	thumbnailUrls: RecordThumbnailUrls;
 	processingRetryAttempts: number;
 }
@@ -111,6 +112,7 @@ export interface ArchiveRecordRow {
 	shareAccessRoles: ShareAccessRolePair[] | null;
 	shareTokenGrantsAccess: boolean;
 	accessCopyStatus: AccessCopyStatus | null;
+	supportedFileType: boolean;
 	thumbnailUrls: RecordThumbnailUrls;
 	processingRetryAttempts: string;
 }
@@ -128,6 +130,7 @@ export enum Thumbnail256Status {
 }
 
 export interface RecordThumbnailUrls {
+	supported: boolean;
 	width256Status: Thumbnail256Status | null;
 	"200": string | null;
 	"500": string | null;

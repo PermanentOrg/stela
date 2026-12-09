@@ -65,6 +65,9 @@ record:
     thumbnailUrls:
       type: object
       properties:
+        supported:
+          description: Whether we expect to generate a thumbnail for this record
+          type: boolean
         width256Status:
           description: This field will be null for record types where we never generate thumbnails
           type: string
@@ -110,6 +113,9 @@ record:
     processingRetryAttempts:
       description: The number of times reprocessing has been requested for this record
       type: integer
+    supportedFileType:
+      description: Whether the record's original file is a type Permanent officially supports
+      type: boolean
     folderLinkId:
       type: string
     folderLinkType:
