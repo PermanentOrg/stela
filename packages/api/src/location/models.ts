@@ -1,4 +1,8 @@
-export type LocationPrecision = "approximate" | "uncertain" | "unknown";
+export type LocationPrecision =
+	| "unknown"
+	| "approximate"
+	| "uncertain"
+	| "approximate-uncertain";
 
 export interface LocationInput {
 	name?: string | null;

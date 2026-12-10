@@ -24,8 +24,16 @@ location:
     altitudeMeters:
       type: number
     precision:
+      description: |
+        How sure the archive is of the place. Null means the place is
+        presented as known. `unknown` means the place has been explicitly
+        marked as unknown; the others mark a known place as approximate,
+        uncertain, or both. An item with no location simply has no
+        location information, so every field here, precision included, is
+        null.
       type: string
-      enum: [approximate, uncertain, unknown]
+      nullable: true
+      enum: [unknown, approximate, uncertain, approximate-uncertain, null]
     timezone:
       type: string
     streetNumber:
@@ -92,7 +100,12 @@ locationInput:
     precision:
       type: string
       nullable: true
-      enum: [approximate, uncertain, unknown, null]
+      description: |
+        How sure the archive is of the place. Send null to present the
+        place as known. Send `unknown` to mark the place explicitly as
+        unknown; the others mark a known place as approximate, uncertain,
+        or both.
+      enum: [unknown, approximate, uncertain, approximate-uncertain, null]
     timezone:
       type: string
       nullable: true
