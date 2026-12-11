@@ -6,6 +6,7 @@ archive (
   public,
   type,
   thumburl200,
+  thumbnail256,
   status,
   createddt,
   updateddt
@@ -18,6 +19,7 @@ VALUES
   false,
   'type.archive.person',
   'https://test-archive-thumbnail',
+  'https://test-archive-thumbnail-256',
   'status.generic.ok',
   '2026-08-06',
   '2026-08-06'
@@ -29,6 +31,7 @@ VALUES
   false,
   'type.archive.person',
   'https://test-archive-thumbnail',
+  'https://test-archive-thumbnail-256',
   'status.generic.ok',
   null,
   null
@@ -40,6 +43,7 @@ VALUES
   true,
   'type.archive.person',
   'https://test-archive-thumbnail',
+  'https://test-archive-thumbnail-256',
   'status.generic.ok',
   null,
   null
@@ -51,6 +55,7 @@ VALUES
   true,
   'type.archive.person',
   'https://test-archive-thumbnail',
+  'https://test-archive-thumbnail-256',
   'status.generic.deleted',
   null,
   null
@@ -62,6 +67,7 @@ VALUES
   true,
   'type.archive.person',
   'https://test-archive-thumbnail',
+  'https://test-archive-thumbnail-256',
   'status.generic.ok',
   null,
   null

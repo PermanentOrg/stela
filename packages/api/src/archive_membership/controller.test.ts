@@ -70,6 +70,7 @@ describe("PATCH /archive-memberships/:id", () => {
 		expect(membership.archive.name).toEqual("Test Archive");
 		expect(membership.archive.thumbnailUrls).toEqual({
 			width200: null,
+			width256: null,
 			width500: null,
 			width1000: null,
 			width2000: null,

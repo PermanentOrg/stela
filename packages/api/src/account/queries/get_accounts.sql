@@ -24,6 +24,7 @@ WITH aggregated_memberships AS (
           'name', basic_profile_item.string1,
           'thumbnailUrls', JSONB_BUILD_OBJECT(
             'width200', archive.thumburl200,
+            'width256', archive.thumbnail256,
             'width500', archive.thumburl500,
             'width1000', archive.thumburl1000,
             'width2000', archive.thumburl2000
