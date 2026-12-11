@@ -1,4 +1,5 @@
 import createError from "http-errors";
+import type { TinyPg } from "tinypg";
 import { logger } from "@stela/logger";
 import { db } from "../../database.js";
 import type { Archive, GetArchivesResponse } from "../models.js";
@@ -26,13 +27,16 @@ const buildArchivesNextPageUrl = (
 	return `https://${process.env["SITE_URL"] ?? ""}/api/v2/archives?${params.toString()}`;
 };
 
-export const getArchives = async (requestQuery: {
-	archiveIds: string[] | undefined;
-	accountEmail: string | undefined;
-	pageSize: number;
-	cursor: string | undefined;
-}): Promise<GetArchivesResponse> => {
-	const result = await db
+export const getArchives = async (
+	requestQuery: {
+		archiveIds: string[] | undefined;
+		accountEmail: string | undefined;
+		pageSize: number;
+		cursor: string | undefined;
+	},
+	database: TinyPg = db,
+): Promise<GetArchivesResponse> => {
+	const result = await database
 		.sql<ArchiveRow>("archive.queries.get_archives", {
 			archiveIds: requestQuery.archiveIds ?? null,
 			accountEmail: requestQuery.accountEmail,

@@ -47,6 +47,7 @@ export interface FeaturedArchive {
 
 export interface ThumbnailUrls {
 	width200: string | null;
+	width256: string | null;
 	width500: string | null;
 	width1000: string | null;
 	width2000: string | null;
@@ -132,6 +133,14 @@ export interface GetReceivedSharesResponse {
 		nextPage: string | undefined;
 		totalPages: number;
 	};
+}
+
+export interface PatchArchiveRequest {
+	milestoneSortOrder?: MilestoneSortOrder;
+	thumbnailRecordId?: string;
+	allowPublicDownload?: boolean;
+	type?: "person" | "group" | "organization";
+	payerAccountId?: string;
 }
 
 export interface CreateArchiveRequest {

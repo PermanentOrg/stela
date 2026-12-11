@@ -93,16 +93,24 @@ archiveController.get(
 archiveController.patch(
 	"/:archiveId",
 	verifyUserAuthentication,
+	extractIp,
 	async (req: Request, res: Response, next: NextFunction) => {
 		try {
 			const auth = req.metadata?.auth;
 			validateUserAuthentication(auth);
 			validateArchiveIdFromParams(req.params);
 			validatePatchArchiveBody(req.body);
+			const ip = req.metadata?.clientIp;
+			validateClientIp(ip);
 			const archive = await archiveService.updateArchive(
 				req.params.archiveId,
-				req.body.milestoneSortOrder,
-				auth.email,
+				req.body,
+				{
+					email: auth.email,
+					subject: auth.subject,
+					ip,
+					userAgent: req.headers["user-agent"],
+				},
 			);
 			res.json({ data: archive });
 		} catch (err) {
