@@ -165,6 +165,18 @@ archives/{id}:
                 enum:
                   - chronological
                   - reverse_chronological
+              thumbnailRecordId:
+                type: string
+              allowPublicDownload:
+                type: boolean
+              type:
+                type: string
+                enum:
+                  - person
+                  - group
+                  - organization
+              payerAccountId:
+                type: string
     responses:
       "200":
         description: The updated archive

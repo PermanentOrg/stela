@@ -1,0 +1,110 @@
+INSERT INTO account_archive (
+  account_archiveid,
+  accountid,
+  archiveid,
+  accessrole,
+  position,
+  type,
+  status,
+  createddt,
+  updateddt
+)
+VALUES
+(
+  100,
+  4,
+  1,
+  'access.role.manager',
+  0,
+  'type.account.standard',
+  'status.generic.ok',
+  CURRENT_TIMESTAMP,
+  CURRENT_TIMESTAMP
+);
+
+INSERT INTO record (
+  recordid,
+  archiveid,
+  archivenbr,
+  displayname,
+  uploadaccountid,
+  uploadpayeraccountid,
+  uploadfilename,
+  downloadname,
+  imageratio,
+  thumburl200,
+  thumburl500,
+  thumbnail256,
+  thumbnail256cloudpath,
+  status,
+  type
+)
+VALUES
+(
+  100,
+  1,
+  '0001-00aa',
+  'Profile Picture',
+  2,
+  2,
+  'profile.jpg',
+  'profile.jpg',
+  1.5,
+  'https://record-thumbnail-200',
+  'https://record-thumbnail-500',
+  'https://record-thumbnail-256',
+  'thumbnails/100/256.jpg',
+  'status.generic.ok',
+  'type.record.image'
+),
+(
+  101,
+  1,
+  '0001-00ab',
+  'No Thumbnails',
+  2,
+  2,
+  'none.jpg',
+  'none.jpg',
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  NULL,
+  'status.generic.ok',
+  'type.record.image'
+),
+(
+  102,
+  2,
+  '0001-00ac',
+  'Other Archive Picture',
+  3,
+  3,
+  'other.jpg',
+  'other.jpg',
+  1,
+  'https://record-thumbnail-200',
+  NULL,
+  NULL,
+  NULL,
+  'status.generic.ok',
+  'type.record.image'
+),
+(
+  103,
+  1,
+  '0001-00ad',
+  'New Pipeline Picture',
+  2,
+  2,
+  'new.jpg',
+  'new.jpg',
+  1,
+  NULL,
+  NULL,
+  'https://record-thumbnail-256',
+  'thumbnails/103/256.jpg',
+  'status.generic.ok',
+  'type.record.image'
+);
