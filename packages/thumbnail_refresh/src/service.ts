@@ -9,7 +9,7 @@ const thumbnail2000Suffix = ".thumb.w2000";
 
 interface ThumbnailData {
 	id: string;
-	itemType: "folder" | "record";
+	itemType: "archive" | "folder" | "record";
 	archiveNumber: string;
 	thumbnail256CloudPath: string | null;
 	thumbnail256: string | null;
@@ -69,7 +69,7 @@ export const refreshThumbnails = async (): Promise<void> => {
 						thumbnail2000: newThumbnail2000,
 						recordId: item.id,
 					});
-				} else {
+				} else if (item.itemType === "folder") {
 					await db.sql("queries.update_folder_thumbnails", {
 						thumbnail256: newThumbnail256,
 						thumbnail200: newThumbnail200,
@@ -77,6 +77,15 @@ export const refreshThumbnails = async (): Promise<void> => {
 						thumbnail1000: newThumbnail1000,
 						thumbnail2000: newThumbnail2000,
 						folderId: item.id,
+					});
+				} else {
+					await db.sql("queries.update_archive_thumbnails", {
+						thumbnail256: newThumbnail256,
+						thumbnail200: newThumbnail200,
+						thumbnail500: newThumbnail500,
+						thumbnail1000: newThumbnail1000,
+						thumbnail2000: newThumbnail2000,
+						archiveId: item.id,
 					});
 				}
 			} catch (err: unknown) {
