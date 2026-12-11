@@ -45,6 +45,7 @@ all_received_shares AS (
       'name', basic_profile_item.string1,
       'thumbnailUrls', JSONB_BUILD_OBJECT(
         'width200', owner_archive.thumburl200,
+        'width256', owner_archive.thumbnail256,
         'width500', owner_archive.thumburl500,
         'width1000', owner_archive.thumburl1000,
         'width2000', owner_archive.thumburl2000
