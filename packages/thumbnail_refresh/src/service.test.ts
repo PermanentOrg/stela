@@ -120,6 +120,52 @@ const getThumbnailsFromFolder = async (
 	};
 };
 
+const getThumbnailsFromArchive = async (
+	archiveId: string,
+): Promise<ThumbnailData> => {
+	const thumbnailResult = await db.query<ThumbnailRawData>(
+		`SELECT
+      thumbnail256,
+      thumburl200 AS "thumbnail200",
+      thumburl500 AS "thumbnail500",
+      thumburl1000 AS "thumbnail1000",
+      thumburl2000 AS "thumbnail2000",
+      thumbdt AS "thumbnailExpiration",
+      updateddt AS "updatedAt"
+    FROM
+      archive
+    WHERE
+      archiveId = :archiveId
+    `,
+		{
+			archiveId,
+		},
+	);
+
+	if (thumbnailResult.rows[0] === undefined) {
+		expect(false).toBe(true);
+		return {
+			thumbnail256: "",
+			thumbnail200: "",
+			thumbnail500: "",
+			thumbnail1000: "",
+			thumbnail2000: "",
+			thumbnailExpiration: new Date(),
+			updatedAt: new Date(),
+		};
+	}
+
+	return {
+		thumbnail256: thumbnailResult.rows[0].thumbnail256,
+		thumbnail200: thumbnailResult.rows[0].thumbnail200,
+		thumbnail500: thumbnailResult.rows[0].thumbnail500,
+		thumbnail1000: thumbnailResult.rows[0].thumbnail1000,
+		thumbnail2000: thumbnailResult.rows[0].thumbnail2000,
+		thumbnailExpiration: new Date(thumbnailResult.rows[0].thumbnailExpiration),
+		updatedAt: new Date(thumbnailResult.rows[0].updatedAt),
+	};
+};
+
 const loadFixtures = async (): Promise<void> => {
 	await db.sql("fixtures.create_test_accounts");
 	await db.sql("fixtures.create_test_archives");
@@ -356,6 +402,105 @@ describe("refreshThumbnails", () => {
 		expect(initialThumbnails.updatedAt).toEqual(
 			postRefreshThumbnails.updatedAt,
 		);
+	});
+
+	test("should update an archive's thumbnail URLs if thumbDT is less than a month away", async () => {
+		const testArchiveId = "2";
+
+		const initialThumbnails = await getThumbnailsFromArchive(testArchiveId);
+		await refreshThumbnails();
+		const postRefreshThumbnails = await getThumbnailsFromArchive(testArchiveId);
+
+		expect(postRefreshThumbnails.thumbnail256).toEqual(testNewThumbnail256);
+		expect(initialThumbnails.thumbnail256).not.toEqual(
+			postRefreshThumbnails.thumbnail256,
+		);
+		expect(initialThumbnails.thumbnail200).not.toEqual(
+			postRefreshThumbnails.thumbnail200,
+		);
+		expect(initialThumbnails.thumbnail500).not.toEqual(
+			postRefreshThumbnails.thumbnail500,
+		);
+		expect(initialThumbnails.thumbnail1000).not.toEqual(
+			postRefreshThumbnails.thumbnail1000,
+		);
+		expect(initialThumbnails.thumbnail2000).not.toEqual(
+			postRefreshThumbnails.thumbnail2000,
+		);
+
+		expect(getSignedUrl).toHaveBeenCalledWith(
+			"0002-0000.thumb.w256",
+			expect.anything(),
+		);
+		expect(getSignedUrl).toHaveBeenCalledWith(
+			"0002-0000.thumb.w200",
+			expect.anything(),
+		);
+		expect(getSignedUrl).toHaveBeenCalledWith(
+			"0002-0000.thumb.w500",
+			expect.anything(),
+		);
+		expect(getSignedUrl).toHaveBeenCalledWith(
+			"0002-0000.thumb.w1000",
+			expect.anything(),
+		);
+		expect(getSignedUrl).toHaveBeenCalledWith(
+			"0002-0000.thumb.w2000",
+			expect.anything(),
+		);
+	});
+
+	test("should update an archive's thumbDT and updatedDT if thumbDT is less than a month away", async () => {
+		const testArchiveId = "2";
+
+		await refreshThumbnails();
+		const postRefreshThumbnails = await getThumbnailsFromArchive(testArchiveId);
+
+		const oneYearFromNow = new Date();
+		oneYearFromNow.setUTCFullYear(oneYearFromNow.getUTCFullYear() + 1);
+		expect(postRefreshThumbnails.thumbnailExpiration.getUTCFullYear()).toEqual(
+			oneYearFromNow.getUTCFullYear(),
+		);
+		expect(postRefreshThumbnails.thumbnailExpiration.getUTCMonth()).toEqual(
+			oneYearFromNow.getUTCMonth(),
+		);
+		expect(postRefreshThumbnails.thumbnailExpiration.getUTCDate()).toEqual(
+			oneYearFromNow.getUTCDate(),
+		);
+
+		const now = new Date();
+		expect(postRefreshThumbnails.updatedAt.getUTCFullYear()).toEqual(
+			now.getUTCFullYear(),
+		);
+		expect(postRefreshThumbnails.updatedAt.getUTCMonth()).toEqual(
+			now.getUTCMonth(),
+		);
+		expect(postRefreshThumbnails.updatedAt.getUTCDate()).toEqual(
+			now.getUTCDate(),
+		);
+	});
+
+	test("should not update an archive if thumbDT is more than a month away", async () => {
+		const testArchiveId = "3";
+		const initialThumbnails = await getThumbnailsFromArchive(testArchiveId);
+
+		await refreshThumbnails();
+		const postRefreshThumbnails = await getThumbnailsFromArchive(testArchiveId);
+
+		expect(initialThumbnails).toEqual(postRefreshThumbnails);
+	});
+
+	test("should not update archive thumbnails which are currently null", async () => {
+		const testArchiveId = "4";
+
+		await refreshThumbnails();
+		const postRefreshThumbnails = await getThumbnailsFromArchive(testArchiveId);
+
+		expect(postRefreshThumbnails.thumbnail200).toBeNull();
+		expect(postRefreshThumbnails.thumbnail500).toBeNull();
+		expect(postRefreshThumbnails.thumbnail1000).toBeNull();
+		expect(postRefreshThumbnails.thumbnail2000).toBeNull();
+		expect(postRefreshThumbnails.thumbnail256).toBeNull();
 	});
 
 	test("should log and rethrow an error if database call to find items fails", async () => {
