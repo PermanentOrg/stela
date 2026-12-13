@@ -79,6 +79,7 @@ describe("searchArchives", () => {
 			expect(archive.allowPublicDownload).toBe(true);
 			expect(archive.thumbnailUrls).toEqual({
 				width200: "https://test-archive-thumbnail",
+				width256: "https://test-archive-thumbnail-256",
 				width500: null,
 				width1000: null,
 				width2000: null,

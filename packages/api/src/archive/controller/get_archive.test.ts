@@ -69,6 +69,9 @@ describe("GET /archive/:archiveId", () => {
 		expect(archive.thumbnailUrls.width200).toBe(
 			"https://test-archive-thumbnail",
 		);
+		expect(archive.thumbnailUrls.width256).toBe(
+			"https://test-archive-thumbnail-256",
+		);
 		expect(archive.status).toBe(ArchiveStatus.Ok);
 		expect(archive.type).toBe(ArchiveType.Person);
 		expect(archive.allowPublicDownload).toBe(true);
