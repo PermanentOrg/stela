@@ -87,6 +87,7 @@ const clearDatabase = async (): Promise<void> => {
 			invite,
 			invite_share,
 			archive_nbr,
+			event,
 			file CASCADE`,
 	);
 };
@@ -563,5 +564,78 @@ describe("GET /records accessCopyStatus, supportedFileType and thumbnailUrls.wid
 		expect(body.items[0]?.supportedFileType).toBe(false);
 		expect(body.items[0]?.accessCopyStatus).toEqual(AccessCopyStatus.Ok);
 		expect(body.items[0]?.thumbnailUrls.width256Status).toBeNull();
+	});
+
+	describe("when processing has been retried", () => {
+		const insertReprocessEvent = async (
+			recordId: string,
+			createdAt: string,
+		): Promise<void> => {
+			await db.query(
+				`INSERT INTO event (entity, action, version, actor_type, actor_id, entity_id, body, created_at)
+				VALUES ('record', 'request_reprocess', 1, 'user', '553f3cb8-b753-43ce-83af-4443a404741b', :recordId, '{}', ${createdAt})`,
+				{ recordId },
+			);
+		};
+
+		test("expect accessCopyStatus and thumbnailUrls.width256Status to be processing for an old record retried within the last day", async () => {
+			await insertReprocessEvent(
+				"20003",
+				"CURRENT_TIMESTAMP - '2 days'::INTERVAL",
+			);
+			await insertReprocessEvent(
+				"20003",
+				"CURRENT_TIMESTAMP - '1 hour'::INTERVAL",
+			);
+			const response = await agent
+				.get("/api/v2/records?recordIds[]=20003&pageSize=100")
+				.expect(200);
+			const { body } = response as { body: GetRecordsResponse };
+			expect(body.items).toHaveLength(1);
+			expect(body.items[0]?.accessCopyStatus).toEqual(
+				AccessCopyStatus.Processing,
+			);
+			expect(body.items[0]?.thumbnailUrls.width256Status).toEqual(
+				Thumbnail256Status.Processing,
+			);
+		});
+
+		test("expect accessCopyStatus and thumbnailUrls.width256Status to be failed for an old record last retried more than a day ago", async () => {
+			await insertReprocessEvent(
+				"20003",
+				"CURRENT_TIMESTAMP - '2 days'::INTERVAL",
+			);
+			const response = await agent
+				.get("/api/v2/records?recordIds[]=20003&pageSize=100")
+				.expect(200);
+			const { body } = response as { body: GetRecordsResponse };
+			expect(body.items).toHaveLength(1);
+			expect(body.items[0]?.accessCopyStatus).toEqual(AccessCopyStatus.Failed);
+			expect(body.items[0]?.thumbnailUrls.width256Status).toEqual(
+				Thumbnail256Status.Failed,
+			);
+		});
+
+		test("expect accessCopyStatus to stay ok when an access copy exists, despite a recent retry", async () => {
+			await insertReprocessEvent("20001", "CURRENT_TIMESTAMP");
+			const response = await agent
+				.get("/api/v2/records?recordIds[]=20001&pageSize=100")
+				.expect(200);
+			const { body } = response as { body: GetRecordsResponse };
+			expect(body.items).toHaveLength(1);
+			expect(body.items[0]?.accessCopyStatus).toEqual(AccessCopyStatus.Ok);
+		});
+
+		test("expect thumbnailUrls.width256Status to stay ok when a 256px thumbnail exists, despite a recent retry", async () => {
+			await insertReprocessEvent("20004", "CURRENT_TIMESTAMP");
+			const response = await agent
+				.get("/api/v2/records?recordIds[]=20004&pageSize=100")
+				.expect(200);
+			const { body } = response as { body: GetRecordsResponse };
+			expect(body.items).toHaveLength(1);
+			expect(body.items[0]?.thumbnailUrls.width256Status).toEqual(
+				Thumbnail256Status.Ok,
+			);
+		});
 	});
 });
