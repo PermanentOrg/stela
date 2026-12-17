@@ -11,6 +11,7 @@ import { updateArchive } from "./update_archive.js";
 import { getArchive } from "./get_archive.js";
 import { getArchives } from "./get_archives.js";
 import { createArchive } from "./create_archive.js";
+import { getMilestones } from "./get_milestones.js";
 
 export const archiveService = {
 	getPublicTags,
@@ -26,4 +27,5 @@ export const archiveService = {
 	getArchive,
 	getArchives,
 	createArchive,
+	getMilestones,
 };

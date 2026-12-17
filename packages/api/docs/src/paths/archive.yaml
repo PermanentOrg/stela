@@ -315,3 +315,53 @@ archives/{id}/received-shares:
         $ref: "../errors.yaml#/404"
       "500":
         $ref: "../errors.yaml#/500"
+archives/{id}/milestones:
+  get:
+    summary: Get milestones associated with an archive
+    parameters:
+      - name: id
+        in: path
+        required: true
+        schema:
+          type: string
+      - name: cursor
+        description: |
+          The id of the milestone right before the first milestone you want returned.
+          In most cases, this will be that of the last milestone on the previous page.
+        in: query
+        required: false
+        schema:
+          type: string
+      - name: pageSize
+        in: query
+        required: true
+        schema:
+          type: integer
+    security:
+      - {}
+      - bearerHttpAuthentication: []
+    tags:
+      - archives
+      - milestones
+    operationId: get-archive-milestones
+    responses:
+      "200":
+        description: A list of milestones
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                items:
+                  type: array
+                  items:
+                    $ref: "../models/milestone.yaml#/milestone"
+                pagination:
+                  $ref: "../models/pagination_metadata.yaml#/pagination"
+      "400":
+        $ref: "../errors.yaml#/400"
+      "401":
+        $ref: "../errors.yaml#/401"
+      "500":
+        $ref: "../errors.yaml#/500"
+

@@ -5,6 +5,7 @@ import {
 	verifyUserAuthentication,
 	verifyAdminAuthentication,
 	extractUserOrAdminFromAuthToken,
+	extractUserEmailFromAuthToken,
 	extractIp,
 } from "../../middleware/index.js";
 import {
@@ -252,6 +253,28 @@ archiveController.get(
 			const response = await archiveService.getReceivedShares(
 				req.params.archiveId,
 				auth.email,
+				{
+					pageSize: req.query.pageSize,
+					cursor: req.query.cursor,
+				},
+			);
+			res.json(response);
+		} catch (err) {
+			next(err);
+		}
+	},
+);
+
+archiveController.get(
+	"/:archiveId/milestones",
+	extractUserEmailFromAuthToken,
+	async (req: Request, res: Response, next: NextFunction) => {
+		try {
+			validateArchiveIdFromParams(req.params);
+			validatePaginationParameters(req.query);
+			const response = await archiveService.getMilestones(
+				req.params.archiveId,
+				req.metadata?.auth?.email,
 				{
 					pageSize: req.query.pageSize,
 					cursor: req.query.cursor,
