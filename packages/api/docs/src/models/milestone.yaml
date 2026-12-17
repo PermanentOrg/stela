@@ -1,0 +1,25 @@
+milestone:
+  description: >
+    An important moment or event related to an archive or its subject
+  type: object
+  properties:
+    id:
+      type: string
+    title:
+      type: string
+    description:
+      type: string
+    startDate:
+      type: string
+      format: date
+    endDate:
+      type: string
+      format: date
+    createdAt:
+      type: string
+      format: date-time
+    updatedAt:
+      type: string
+      format: date-time
+    location:
+      $ref: "../models/location.yaml#/location"

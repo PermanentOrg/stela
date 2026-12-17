@@ -1,6 +1,7 @@
 import { ArchiveMembershipRole } from "../access/models.js";
 import type { Folder } from "../folder/models.js";
 import type { Share } from "../share/models.js";
+import type { Location } from "../location/models.js";
 
 export const ARCHIVE_TYPE_TO_DB_VALUE: Record<
 	"person" | "group" | "organization",
@@ -127,6 +128,26 @@ export interface ArchiveSummary {
 
 export interface GetReceivedSharesResponse {
 	items: Share[];
+	pagination: {
+		nextCursor: string | undefined;
+		nextPage: string | undefined;
+		totalPages: number;
+	};
+}
+
+export interface Milestone {
+	id: string;
+	title: string | null;
+	description: string | null;
+	startDate: string | null;
+	endDate: string | null;
+	createdAt: string | null;
+	updatedAt: string | null;
+	location: Location;
+}
+
+export interface GetMilestonesResponse {
+	items: Milestone[];
 	pagination: {
 		nextCursor: string | undefined;
 		nextPage: string | undefined;
