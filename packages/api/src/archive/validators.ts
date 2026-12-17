@@ -3,7 +3,7 @@ import { paginationFields } from "../validators/shared.js";
 import {
 	ArchiveMembershipRole,
 	type CreateArchiveRequest,
-	type MilestoneSortOrder,
+	type PatchArchiveRequest,
 } from "./models.js";
 
 const MAXIMUM_ARCHIVE_NAME_LENGTH = 1000;
@@ -78,19 +78,23 @@ export const validateGetSharedFoldersQuery: (data: unknown) => asserts data is {
 	}
 };
 
-export const validatePatchArchiveBody: (data: unknown) => asserts data is {
-	milestoneSortOrder: MilestoneSortOrder;
-} = (
+export const validatePatchArchiveBody: (
 	data: unknown,
-): asserts data is {
-	milestoneSortOrder: string;
-} => {
+) => asserts data is PatchArchiveRequest = (
+	data: unknown,
+): asserts data is PatchArchiveRequest => {
 	const validation = Joi.object()
 		.keys({
-			milestoneSortOrder: Joi.string()
-				.valid("chronological", "reverse_chronological")
-				.required(),
+			milestoneSortOrder: Joi.string().valid(
+				"chronological",
+				"reverse_chronological",
+			),
+			thumbnailRecordId: Joi.string(),
+			allowPublicDownload: Joi.boolean(),
+			type: Joi.string().valid("person", "group", "organization"),
+			payerAccountId: Joi.string(),
 		})
+		.min(1)
 		.validate(data);
 	if (validation.error !== undefined) {
 		throw validation.error;

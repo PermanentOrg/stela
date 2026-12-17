@@ -39,6 +39,8 @@ archive:
       properties:
         width200:
           type: string
+        width256:
+          type: string
         width500:
           type: string
         width1000:
