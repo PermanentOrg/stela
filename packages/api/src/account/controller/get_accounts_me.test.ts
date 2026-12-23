@@ -120,6 +120,7 @@ describe("GET /accounts/me", () => {
 			expect(membership.archive.name).toBe("Test Archive 1");
 			expect(membership.archive.thumbnailUrls).toEqual({
 				width200: null,
+				width256: null,
 				width500: null,
 				width1000: null,
 				width2000: null,

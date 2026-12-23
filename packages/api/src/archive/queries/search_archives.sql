@@ -9,6 +9,7 @@ WITH all_archives AS (
     archive.allowpublicdownload AS "allowPublicDownload",
     JSONB_BUILD_OBJECT(
       'width200', archive.thumburl200,
+      'width256', archive.thumbnail256,
       'width500', archive.thumburl500,
       'width1000', archive.thumburl1000,
       'width2000', archive.thumburl2000
