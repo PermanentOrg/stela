@@ -187,7 +187,8 @@ aggregated_pending_shares AS (
 processing_retry_attempts AS (
   SELECT
     event.entity_id,
-    COUNT(*) AS retry_attempts
+    COUNT(*) AS retry_attempts,
+    MAX(event.created_at) AS last_retried_at
   FROM event
   INNER JOIN candidate_records
     ON event.entity_id = candidate_records.recordid::TEXT
@@ -302,7 +303,14 @@ all_records AS (
         THEN 'ok'
       WHEN
         aggregated_files.supported_file_type
-        AND record.createddt > CURRENT_TIMESTAMP - '1 day'::INTERVAL
+        AND (
+          record.createddt > CURRENT_TIMESTAMP - '1 day'::INTERVAL
+          OR (
+            COALESCE(processing_retry_attempts.retry_attempts, 0) > 0
+            AND processing_retry_attempts.last_retried_at
+            > CURRENT_TIMESTAMP - '1 day'::INTERVAL
+          )
+        )
         THEN 'processing'
       WHEN
         aggregated_files.supported_file_type
@@ -336,7 +344,14 @@ all_records AS (
         WHEN record.thumbnail256 IS NOT NULL THEN 'ok'
         WHEN
           thumbnail_support.supported
-          AND record.createddt > CURRENT_TIMESTAMP - '1 day'::INTERVAL
+          AND (
+            record.createddt > CURRENT_TIMESTAMP - '1 day'::INTERVAL
+            OR (
+              COALESCE(processing_retry_attempts.retry_attempts, 0) > 0
+              AND processing_retry_attempts.last_retried_at
+              > CURRENT_TIMESTAMP - '1 day'::INTERVAL
+            )
+          )
           THEN 'processing'
         WHEN record.thumburl500 IS NOT NULL THEN NULL
         WHEN
